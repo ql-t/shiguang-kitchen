@@ -1,12 +1,19 @@
 const prefix='kitchen:'+self.registration.scope+':'
-const name=prefix+'7899943f7e11bfd0'
-const files=["./assets/index-RT5Y6U-5.js","./assets/phone-BqKaFhU0.js","./assets/index-BgI1WuYv.css","./index.html"].map(file=>new URL(file,self.registration.scope).href)
+const name=prefix+'97ab46be8a554d22'
+const files=["./assets/index-C8K23X24.js","./assets/phone-Bjg2KoBh.js","./assets/index-DPuoLGEI.css","./index.html"].map(file=>new URL(file,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload'}))))
+    .then(()=>self.skipWaiting())
 ))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
-  for(const key of await caches.keys()) if(key.startsWith(prefix)&&key!==name) await caches.delete(key)
+  const old=(await caches.keys()).filter(key=>key.startsWith(prefix)&&key!==name)
+  for(const key of old)await caches.delete(key)
   await self.clients.claim()
+  // A previously cached login page may not yet understand QR invitations.
+  if(!old.length)return
+  for(const tab of await self.clients.matchAll({type:'window'})){
+    if(new URL(tab.url).hash.startsWith('#scan='))await tab.navigate(tab.url)
+  }
 })()))
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url)
