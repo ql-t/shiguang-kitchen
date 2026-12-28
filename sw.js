@@ -1,6 +1,6 @@
 const prefix='kitchen:'+self.registration.scope+':'
-const name=prefix+'1f0ebb25d41a085f'
-const files=["./assets/index-DcrxmR0T.js","./assets/phone-DP48iLM7.js","./assets/index-C7xfXfMp.css","./index.html"].map(file=>new URL(file,self.registration.scope).href)
+const name=prefix+'1b12bf9d84fae196'
+const files=["./assets/index-ChkGa4Pk.js","./assets/phone-BHgYdWN2.js","./assets/index-C-h0rhh_.css","./index.html"].map(file=>new URL(file,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload'}))))
     .then(()=>self.skipWaiting())
